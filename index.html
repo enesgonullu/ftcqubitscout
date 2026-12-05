@@ -71,67 +71,82 @@
       text-decoration: none;
     }
 
-    /* Main workspace layout */
+    /* Full-screen workspace */
     .workspace {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
+      width: 100%;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Left Panel: Vertical Team List */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Full-screen Vertical Team List */
     .sidebar {
+      width: 100%;
+      min-height: calc(100vh - 32px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
-      position: sticky;
-      top: 20px;
-      max-height: calc(100vh - 40px);
       display: flex;
       flex-direction: column;
     }
 
     .sidebar-header {
-      padding: 14px 16px 12px;
+      padding: 18px 22px 16px;
       border-bottom: 1px solid var(--border);
       background: #0d0f14;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .sidebar-title-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+      gap: 10px;
     }
 
     .sidebar-title-row h2 {
       margin: 0;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--text);
     }
 
     .count-badge {
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: #fb923c;
       border: 1px solid rgba(245, 124, 0, 0.3);
     }
 
+    .sidebar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1 1 420px;
+      justify-content: flex-end;
+    }
+
     .search-box {
       position: relative;
-      margin-bottom: 10px;
+      flex: 1 1 240px;
+      max-width: 380px;
     }
 
     .search-box input {
@@ -164,9 +179,9 @@
     }
 
     .chip {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -182,11 +197,12 @@
     }
 
     .team-list {
+      flex: 1;
       overflow-y: auto;
-      padding: 8px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 7px;
     }
 
     .team-list::-webkit-scrollbar { width: 6px; }
@@ -198,66 +214,68 @@
     .team-item {
       width: 100%;
       text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 16px;
       cursor: pointer;
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       transition: all 0.14s ease;
     }
 
     .team-item:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: var(--border);
+      background: var(--surface-3);
+      border-color: rgba(245, 124, 0, 0.42);
+      transform: translateX(2px);
     }
 
     .team-item.active {
       background: linear-gradient(90deg, rgba(245, 124, 0, 0.14), rgba(255, 255, 255, 0.03));
-      border-color: rgba(245, 124, 0, 0.42);
+      border-color: rgba(245, 124, 0, 0.45);
       box-shadow: inset 3px 0 0 var(--accent);
     }
 
     .team-item-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       min-width: 0;
     }
 
     .team-num-pill {
       font-family: var(--mono);
       font-weight: 800;
-      font-size: 13px;
+      font-size: 14px;
       color: #fff;
       background: var(--surface-3);
       border: 1px solid var(--border-strong);
-      padding: 4px 8px;
-      border-radius: 7px;
-      min-width: 60px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      min-width: 72px;
       text-align: center;
       flex-shrink: 0;
     }
 
+    .team-item:hover .team-num-pill,
     .team-item.active .team-num-pill {
       background: var(--accent);
       border-color: var(--accent);
     }
 
     .team-item-name {
-      font-weight: 600;
-      font-size: 13.5px;
+      font-weight: 700;
+      font-size: 15px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .team-item-sub {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--text-dim);
       white-space: nowrap;
       overflow: hidden;
@@ -267,13 +285,13 @@
     .team-item-badges {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .mini-dot {
-      font-size: 11px;
-      padding: 2px 6px;
+      font-size: 11.5px;
+      padding: 3px 8px;
       border-radius: 6px;
       font-weight: 700;
     }
@@ -281,24 +299,35 @@
     .mini-dot.rookie { background: var(--green-soft); color: var(--green); }
     .mini-dot.note { background: var(--purple-soft); color: var(--purple); }
 
-    /* Right Panel: Selected Team Page */
+    /* Full-screen Selected Team Page */
     .detail-panel {
+      width: 100%;
+      min-height: calc(100vh - 32px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .team-hero {
-      padding: 22px 24px 18px;
+      padding: 20px 24px 18px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(245, 124, 0, 0.08));
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
+    }
+
+    .team-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .team-hero-title {
@@ -390,9 +419,10 @@
 
     .tab-content {
       padding: 24px;
+      flex: 1;
     }
 
-    /* Official Profile Info Grid */
+    /* Official Profile Info Grid (From, Region, Rookie Year) */
     .section-heading {
       margin: 0 0 14px 0;
       font-size: 13px;
@@ -407,7 +437,7 @@
 
     .profile-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -451,10 +481,10 @@
 
     .sponsors-box {
       background: var(--surface-2);
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
-      margin-bottom: 24px;
+      margin-bottom: 12px;
       font-size: 13px;
       color: var(--text-muted);
     }
@@ -756,11 +786,7 @@
 
     @media (max-width: 960px) {
       .workspace {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        position: static;
-        max-height: 360px;
+        padding: 10px;
       }
       .profile-grid, .notes-grid, .stats-strip {
         grid-template-columns: 1fr;
@@ -770,32 +796,34 @@
 </head>
 <body>
   <main class="workspace">
-    <!-- Left Column: All teams vertical list with Number & Name -->
-    <aside class="sidebar" aria-label="Takımlar Listesi">
+    <!-- Full-screen Vertical Team List -->
+    <section class="sidebar" id="teamsScreen" aria-label="Takımlar Listesi">
       <div class="sidebar-header">
         <div class="sidebar-title-row">
           <h2>Takımlar</h2>
           <span class="count-badge" id="visibleCount">17</span>
         </div>
-        <div class="search-box">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input type="text" id="teamSearch" placeholder="Takım no, isim veya şehir ara..." />
-        </div>
-        <div class="filter-chips" id="filterChips">
-          <button class="chip active" data-filter="all">Tümü</button>
-          <button class="chip" data-filter="awards">Ödüllü</button>
-          <button class="chip" data-filter="rookie2026">2026 Rookie</button>
-          <button class="chip" data-filter="noted">Notlu</button>
+        <div class="sidebar-controls">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="text" id="teamSearch" placeholder="Takım no, isim veya şehir ara..." />
+          </div>
+          <div class="filter-chips" id="filterChips">
+            <button class="chip active" data-filter="all">Tümü</button>
+            <button class="chip" data-filter="awards">Ödüllü</button>
+            <button class="chip" data-filter="rookie2026">2026 Rookie</button>
+            <button class="chip" data-filter="noted">Notlu</button>
+          </div>
         </div>
       </div>
       <div class="team-list" id="teamList"></div>
-    </aside>
+    </section>
 
-    <!-- Right Column: Selected Team Details -->
-    <section class="detail-panel" id="detailPanel" aria-live="polite"></section>
+    <!-- Full-screen Selected Team Details -->
+    <section class="detail-panel hidden" id="detailPanel" aria-live="polite"></section>
   </main>
 
   <script>
@@ -3248,7 +3276,7 @@
     ];
 
     let state = {
-      selectedNumber: FTC_DATA.teams[0]?.number || '',
+      selectedNumber: '',
       activeTab: 'profile', // 'profile' | 'summary' | 'scouting'
       search: '',
       filter: 'all',
@@ -3322,6 +3350,18 @@
       });
     }
 
+    function syncScreenVisibility() {
+      const teamsScreen = document.getElementById('teamsScreen');
+      const detailPanel = document.getElementById('detailPanel');
+      if (state.selectedNumber) {
+        teamsScreen.classList.add('hidden');
+        detailPanel.classList.remove('hidden');
+      } else {
+        teamsScreen.classList.remove('hidden');
+        detailPanel.classList.add('hidden');
+      }
+    }
+
     function renderTeamList() {
       const container = document.getElementById('teamList');
       const filtered = getFilteredTeams();
@@ -3365,18 +3405,23 @@
 
     function selectTeam(teamNumber) {
       state.selectedNumber = teamNumber;
+      state.activeTab = 'profile';
       window.history.replaceState(null, '', `#team=${encodeURIComponent(teamNumber)}`);
+      syncScreenVisibility();
       renderTeamList();
       renderDetailPanel();
+      window.scrollTo(0, 0);
+    }
+
+    function backToTeams() {
+      state.selectedNumber = '';
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      syncScreenVisibility();
+      renderTeamList();
+      window.scrollTo(0, 0);
     }
 
     function renderProfileTab(team) {
-      const webHtml = (team.onTheWeb && team.onTheWeb.length > 0)
-        ? team.onTheWeb.map(w =>
-            `<div><a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.label || w.url)} ↗</a></div>`
-          ).join('')
-        : `<span style="color: var(--text-dim); font-weight: 500;">Belirtilmemiş</span>`;
-
       const fromHtml = team.fromMapUrl
         ? `<a href="${escapeHtml(team.fromMapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(team.from)} ↗</a>`
         : escapeHtml(team.from || '—');
@@ -3414,21 +3459,7 @@
               <div class="info-value">${escapeHtml(team.rookieYear || '—')}</div>
             </div>
           </div>
-
-          <div class="info-card">
-            <div class="info-icon">🌐</div>
-            <div>
-              <div class="info-label">On The Web</div>
-              <div class="info-value">${webHtml}</div>
-            </div>
-          </div>
         </div>
-
-        ${team.sponsors ? `
-          <div class="sponsors-box">
-            <strong>2026 Sponsors:</strong> ${escapeHtml(team.sponsors)}
-          </div>
-        ` : ''}
 
         <h3 class="section-heading">Upcoming Events (${upcoming.length})</h3>
         <div class="events-stack">
@@ -3459,7 +3490,7 @@
         ${completed2026.length > 0 ? `
           <h3 class="section-heading">2026 Sezonu Tamamlanan Turnuvalar (${completed2026.length})</h3>
           ${team.seasonRecord2026 ? `
-            <div class="sponsors-box" style="margin-bottom: 12px; border-style: solid;">
+            <div class="sponsors-box">
               <strong>2026 Kayıtlı Performans:</strong> ${escapeHtml(team.seasonRecord2026)}
             </div>
           ` : ''}
@@ -3682,7 +3713,12 @@
 
     function renderDetailPanel() {
       const panel = document.getElementById('detailPanel');
-      const team = FTC_DATA.teams.find(t => t.number === state.selectedNumber) || FTC_DATA.teams[0];
+      if (!state.selectedNumber) {
+        panel.innerHTML = '';
+        return;
+      }
+
+      const team = FTC_DATA.teams.find(t => t.number === state.selectedNumber);
       if (!team) {
         panel.innerHTML = `<div class="tab-content"><div class="empty-state">Takım verisi bulunamadı.</div></div>`;
         return;
@@ -3698,15 +3734,20 @@
 
       panel.innerHTML = `
         <div class="team-hero">
-          <div class="team-hero-title">
-            <div class="hero-number">#${escapeHtml(team.number)}</div>
-            <div class="hero-name-wrap">
-              <h2>${escapeHtml(team.name)}</h2>
-              <div class="hero-subtitle">
-                <span>${escapeHtml(team.from)}</span>
-                <span>•</span>
-                <span>Rookie: ${escapeHtml(team.rookieYear)}</span>
-                ${totalAwards > 0 ? `<span>•</span><span style="color:var(--gold); font-weight:600;">🏆 ${totalAwards} Ödül</span>` : ''}
+          <div class="team-hero-left">
+            <button type="button" class="btn" id="backToTeamsBtn" title="Takımlar listesine dön">
+              ← Takımlar
+            </button>
+            <div class="team-hero-title">
+              <div class="hero-number">#${escapeHtml(team.number)}</div>
+              <div class="hero-name-wrap">
+                <h2>${escapeHtml(team.name)}</h2>
+                <div class="hero-subtitle">
+                  <span>${escapeHtml(team.from)}</span>
+                  <span>•</span>
+                  <span>Rookie: ${escapeHtml(team.rookieYear)}</span>
+                  ${totalAwards > 0 ? `<span>•</span><span style="color:var(--gold); font-weight:600;">🏆 ${totalAwards} Ödül</span>` : ''}
+                </div>
               </div>
             </div>
           </div>
@@ -3738,6 +3779,8 @@
         </div>
       `;
 
+      document.getElementById('backToTeamsBtn')?.addEventListener('click', backToTeams);
+
       panel.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeTab = btn.dataset.tab;
@@ -3765,9 +3808,14 @@
       renderTeamList();
     });
 
-    // Keyboard Up/Down navigation across visible teams
+    // Keyboard navigation: Escape returns to Takımlar; Up/Down switches team when viewing a team
     document.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'Escape' && state.selectedNumber) {
+        backToTeams();
+        return;
+      }
+      if (!state.selectedNumber) return;
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       const list = getFilteredTeams();
       if (!list.length) return;
@@ -3777,15 +3825,9 @@
         : (idx - 1 + list.length) % list.length;
       e.preventDefault();
       selectTeam(list[nextIdx].number);
-      document.querySelector(`.team-item[data-team="${list[nextIdx].number}"]`)?.scrollIntoView({ block: 'nearest' });
     });
 
-    // Deep-link hash support (#team=24230)
-    const hashMatch = window.location.hash.match(/team=(\d+)/);
-    if (hashMatch && FTC_DATA.teams.some(t => t.number === hashMatch[1])) {
-      state.selectedNumber = hashMatch[1];
-    }
-
+    syncScreenVisibility();
     renderTeamList();
     renderDetailPanel();
   </script>
