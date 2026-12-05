@@ -3388,7 +3388,7 @@
               </div>
             </div>
             <div class="team-item-badges">
-              ${awardsCount > 0 ? `<span class="mini-dot award" title="${awardsCount} ödül">★ ${awardsCount}</span>` : ''}
+              ${awardsCount > 0 ? `<span class="mini-dot award" title="${awardsCount} ödül">🏆 ${awardsCount}</span>` : ''}
               ${isRookie ? `<span class="mini-dot rookie" title="2026 Rookie">R</span>` : ''}
               ${noted ? `<span class="mini-dot note" title="Scouting notu var">✎</span>` : ''}
             </div>
@@ -3404,9 +3404,23 @@
     }
 
     function selectTeam(teamNumber) {
+      const wasSelected = Boolean(state.selectedNumber);
       state.selectedNumber = teamNumber;
       state.activeTab = 'profile';
-      window.history.replaceState(null, '', `#team=${encodeURIComponent(teamNumber)}`);
+      const targetHash = `#team=${encodeURIComponent(teamNumber)}`;
+      if (wasSelected) {
+        window.history.replaceState({ team: teamNumber }, '', targetHash);
+      } else {
+        window.history.pushState({ team: teamNumber }, '', targetHash);
+      }
+      syncScreenVisibility();
+      renderTeamList();
+      renderDetailPanel();
+      window.scrollTo(0, 0);
+    }
+
+    function showTeamsMainScreen() {
+      state.selectedNumber = '';
       syncScreenVisibility();
       renderTeamList();
       renderDetailPanel();
@@ -3414,11 +3428,12 @@
     }
 
     function backToTeams() {
-      state.selectedNumber = '';
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      syncScreenVisibility();
-      renderTeamList();
-      window.scrollTo(0, 0);
+      if (window.history.state && window.history.state.team) {
+        window.history.back();
+      } else {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        showTeamsMainScreen();
+      }
     }
 
     function renderProfileTab(team) {
@@ -3761,15 +3776,15 @@
 
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ${state.activeTab === 'profile' ? 'active' : ''}" data-tab="profile" role="tab">
-            Profil &amp; Upcoming Events
+            Profil
             <span class="tab-count">${upcomingCount}</span>
           </button>
           <button class="tab-btn ${state.activeTab === 'summary' ? 'active' : ''}" data-tab="summary" role="tab">
-            Team Summary
+            Geçmiş
             <span class="tab-count">${(team.summaryRows || []).length}</span>
           </button>
           <button class="tab-btn ${state.activeTab === 'scouting' ? 'active' : ''}" data-tab="scouting" role="tab">
-            Scouting Notları
+            Notlar
             <span class="tab-count">${hasAnyNote(team.number) ? '✓' : '0'}</span>
           </button>
         </div>
@@ -3808,10 +3823,26 @@
       renderTeamList();
     });
 
-    // Keyboard navigation: Escape returns to Takımlar; Up/Down switches team when viewing a team
+    // Browser back/forward navigation support
+    window.addEventListener('popstate', () => {
+      const m = window.location.hash.match(/team=(\d+)/);
+      if (m && FTC_DATA.teams.some(t => t.number === m[1])) {
+        state.selectedNumber = m[1];
+        state.activeTab = 'profile';
+        syncScreenVisibility();
+        renderTeamList();
+        renderDetailPanel();
+        window.scrollTo(0, 0);
+      } else {
+        showTeamsMainScreen();
+      }
+    });
+
+    // Keyboard navigation: Escape/Backspace returns to Takımlar; Up/Down switches team when viewing a team
     document.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-      if (e.key === 'Escape' && state.selectedNumber) {
+      if ((e.key === 'Escape' || e.key === 'Backspace') && state.selectedNumber) {
+        e.preventDefault();
         backToTeams();
         return;
       }
