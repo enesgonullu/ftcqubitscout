@@ -143,35 +143,6 @@
       justify-content: flex-end;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1 1 240px;
-      max-width: 360px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 12px 9px 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-    .search-box svg {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-dim);
-      pointer-events: none;
-    }
-
     .filter-chips {
       display: flex;
       gap: 6px;
@@ -591,16 +562,6 @@
     }
 
     /* Geçmiş (Team Summary) Tab */
-    .summary-bio {
-      background: var(--surface-2);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: var(--text);
-    }
-
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -832,13 +793,6 @@
           <span class="count-badge" id="visibleCount">24</span>
         </div>
         <div class="sidebar-controls">
-          <div class="search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input type="text" id="teamSearch" placeholder="Takım no, isim veya şehir ara..." />
-          </div>
           <div class="filter-chips" id="filterChips">
             <button class="chip active" data-filter="all">Tümü</button>
             <button class="chip" data-filter="awards">Ödüllü</button>
@@ -3430,7 +3384,6 @@
     let state = {
       selectedNumber: '',
       activeTab: 'profile', // 'profile' | 'summary' | 'scouting'
-      search: '',
       filter: 'all',
       notes: loadNotes()
     };
@@ -3492,17 +3445,11 @@
     }
 
     function getFilteredTeams() {
-      const q = state.search.trim().toLowerCase();
       const filtered = FTC_DATA.teams.filter(team => {
         if (state.filter === 'awards' && countTeamAwards(team) === 0) return false;
         if (state.filter === 'rookie2026' && team.rookieYear !== '2026') return false;
         if (state.filter === 'noted' && !hasAnyNote(team.number)) return false;
-        if (!q) return true;
-        return (
-          team.number.toLowerCase().includes(q) ||
-          team.name.toLowerCase().includes(q) ||
-          (team.from || '').toLowerCase().includes(q)
-        );
+        return true;
       });
 
       return filtered.sort((a, b) => Number(a.number) - Number(b.number));
@@ -3597,14 +3544,6 @@
       if (!m) return recordStr;
       const [, num, w, l, t, evCount, qw, ql, qt, pw, pl] = m;
       return `${num} numaralı takım, katıldığı ${evCount} resmi turnuvada ${w}G-${l}M-${t}B (Sıralama maçları: ${qw}G-${ql}M-${qt}B, Playoff maçları: ${pw}G-${pl}M) derecesi elde etti.`;
-    }
-
-    function formatSummaryBioTr(bioStr) {
-      if (!bioStr) return '';
-      const m = bioStr.match(/Team (\d+) has been competing in the FIRST Tech Challenge for (\d+) seasons?, and a total of (\d+) official events? since (\d+)\. They were a rookie \(and began competing\) in (\d+) and remain active as of the current season, ([\d-]+)/i);
-      if (!m) return bioStr;
-      const [, num, seasons, events, sinceYear, rookieYear, currentSeason] = m;
-      return `${num} numaralı takım, ${sinceYear} yılından bu yana FIRST Tech Challenge'da ${seasons} sezondur ve toplam ${events} resmi turnuvada yarışmaktadır. ${rookieYear} yılında çaylak (rookie) olarak başlamış olup ${currentSeason} sezonunda hâlâ aktiftir.`;
     }
 
     function renderQuickStats(team) {
@@ -3751,10 +3690,6 @@
       const uniqueYears = new Set(rows.map(r => r.year).filter(Boolean));
 
       return `
-        ${team.summaryBio ? `
-          <div class="summary-bio">${escapeHtml(formatSummaryBioTr(team.summaryBio))}</div>
-        ` : ''}
-
         <div class="stats-strip">
           <div class="stat-box">
             <div class="stat-num">${uniqueYears.size}</div>
@@ -3992,11 +3927,6 @@
     }
 
     // Event Listeners
-    document.getElementById('teamSearch').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderTeamList();
-    });
-
     document.getElementById('filterChips').addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
