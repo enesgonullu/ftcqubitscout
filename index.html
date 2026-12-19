@@ -274,14 +274,6 @@
       text-overflow: ellipsis;
     }
 
-    .team-item-sub {
-      font-size: 12.5px;
-      color: var(--text-dim);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .team-item-badges {
       display: flex;
       align-items: center;
@@ -3548,10 +3540,7 @@
           <button class="team-item ${isActive ? 'active' : ''}" data-team="${escapeHtml(team.number)}">
             <div class="team-item-left">
               <span class="team-num-pill">${escapeHtml(team.number)}</span>
-              <div style="min-width:0;">
-                <div class="team-item-name">${escapeHtml(team.name)}</div>
-                <div class="team-item-sub">${escapeHtml(team.city || team.from)}</div>
-              </div>
+              <div class="team-item-name">${escapeHtml(team.name)}</div>
             </div>
             <div class="team-item-badges">
               ${awardsCount > 0 ? `<span class="mini-dot award" title="${awardsCount} ödül">🏆 ${awardsCount}</span>` : ''}
